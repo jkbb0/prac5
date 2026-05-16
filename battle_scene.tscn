@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://bpnjro6cqel45"]
+
+[ext_resource type="Script" uid="uid://8h8pjtoekp1u" path="res://scenes/battle_scene.gd" id="1_pxwbd"]
+[ext_resource type="Texture2D" uid="uid://cexn5i8rdybq4" path="res://assets/sprites/Windows XP wallpaper _ Обои Windows XP.jpg" id="2_1i8jf"]
+[ext_resource type="Texture2D" uid="uid://doa1b7oq6frn3" path="res://assets/sprites/pika.png" id="3_svpld"]
+[ext_resource type="Texture2D" uid="uid://b55kgrlyq7q0t" path="res://assets/sprites/char - espalda.png" id="4_rum4d"]
+[ext_resource type="FontFile" uid="uid://b5n4xexx55ttv" path="res://fonts/Pokemon Solid.ttf" id="5_3oc74"]
+[ext_resource type="AudioStream" uid="uid://dr60i66i0buj" path="res://assets/sounds/musica fondo.mp3" id="6_svpld"]
+[ext_resource type="AudioStream" uid="uid://cq8aikh7ct5b3" path="res://assets/sounds/item.mp3" id="7_rum4d"]
+[ext_resource type="AudioStream" uid="uid://cynwk18g55d1t" path="res://assets/sounds/muerte.mp3" id="8_rum4d"]
+[ext_resource type="AudioStream" uid="uid://dbna2lyv5rtg2" path="res://assets/sounds/ganar.mp3" id="9_3oc74"]
+
+[node name="BattleScene" type="Node2D" unique_id=1306439005]
+script = ExtResource("1_pxwbd")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1527271079]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -13.0
+offset_right = 1292.0
+offset_bottom = 729.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_1i8jf")
+expand_mode = 2
+
+[node name="EnemySprite" type="Sprite2D" parent="." unique_id=1194693342]
+position = Vector2(1041.5, 379.625)
+scale = Vector2(0.2641667, 0.26536456)
+texture = ExtResource("3_svpld")
+
+[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=1857812836]
+position = Vector2(296.75, 480.49997)
+scale = Vector2(0.54082495, 0.52396506)
+texture = ExtResource("4_rum4d")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1876901574]
+
+[node name="BottomPanel" type="Panel" parent="UI" unique_id=1301228035]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EnemyHealthBar" type="ProgressBar" parent="UI" unique_id=1657348104]
+modulate = Color(1, 0, 0, 1)
+offset_left = 964.0
+offset_top = 58.0
+offset_right = 1264.0
+offset_bottom = 85.0
+theme_override_colors/font_color = Color(0.9764706, 1, 0.92156863, 1)
+value = 100.0
+
+[node name="PlayerHealthBar" type="ProgressBar" parent="UI" unique_id=1206426666]
+modulate = Color(0, 0.9764706, 0, 1)
+offset_left = 218.0
+offset_top = 54.0
+offset_right = 518.0
+offset_bottom = 89.0
+theme_override_colors/font_color = Color(0, 0, 0.5803922, 1)
+theme_override_font_sizes/font_size = 22
+value = 100.0
+
+[node name="EnemyName" type="Label" parent="UI" unique_id=1094089298]
+offset_left = 820.0
+offset_top = 58.0
+offset_right = 940.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("5_3oc74")
+theme_override_font_sizes/font_size = 30
+text = "PIKACHU"
+
+[node name="PlayerName" type="Label" parent="UI" unique_id=602666334]
+offset_left = 19.0
+offset_top = 51.0
+offset_right = 196.0
+offset_bottom = 93.0
+theme_override_fonts/font = ExtResource("5_3oc74")
+theme_override_font_sizes/font_size = 30
+text = "CHARMANDER"
+
+[node name="DialogLabel" type="Label" parent="UI" unique_id=557807809]
+offset_left = 30.0
+offset_top = 520.0
+offset_right = 630.0
+offset_bottom = 600.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_3oc74")
+theme_override_font_sizes/font_size = 43
+text = "¿Qué hará PIKACHU?"
+
+[node name="ActionMenu" type="GridContainer" parent="UI" unique_id=1388054078]
+offset_left = 700.0
+offset_top = 510.0
+offset_right = 1240.0
+offset_bottom = 690.0
+columns = 2
+
+[node name="BtnAttack1" type="Button" parent="UI/ActionMenu" unique_id=740672264]
+custom_minimum_size = Vector2(250, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97978145, 0.7015133, 0.26559427, 1)
+theme_override_fonts/font = ExtResource("5_3oc74")
+theme_override_font_sizes/font_size = 37
+text = "MAR LLAMAS"
+
+[node name="BtnAttack2" type="Button" parent="UI/ActionMenu" unique_id=47669369]
+custom_minimum_size = Vector2(250, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7921569, 0.007843138, 0, 1)
+theme_override_fonts/font = ExtResource("5_3oc74")
+theme_override_font_sizes/font_size = 43
+text = "PODER SOLAR"
+
+[node name="BtnItem" type="Button" parent="UI/ActionMenu" unique_id=1836600405]
+custom_minimum_size = Vector2(250, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6034135, 0.29002458, 0.83781224, 1)
+theme_override_fonts/font = ExtResource("5_3oc74")
+theme_override_font_sizes/font_size = 43
+text = "MOCHILA"
+
+[node name="BtnRun" type="Button" parent="UI/ActionMenu" unique_id=1964020028]
+custom_minimum_size = Vector2(250, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14117648, 0.57254905, 0.8392157, 1)
+theme_override_fonts/font = ExtResource("5_3oc74")
+theme_override_font_sizes/font_size = 48
+text = "HUIR"
+
+[node name="ItemMenu" type="Panel" parent="UI" unique_id=1258830605]
+visible = false
+offset_left = 700.0
+offset_top = 510.0
+offset_right = 1240.0
+offset_bottom = 690.0
+
+[node name="ItemGrid" type="GridContainer" parent="UI/ItemMenu" unique_id=1485624460]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+columns = 2
+
+[node name="BtnPosition" type="Button" parent="UI/ItemMenu/ItemGrid" unique_id=2049539318]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_3oc74")
+theme_override_font_sizes/font_size = 34
+text = "POCIÓN +30"
+
+[node name="BtnBoost" type="Button" parent="UI/ItemMenu/ItemGrid" unique_id=1566983401]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_3oc74")
+theme_override_font_sizes/font_size = 34
+text = "FUERZA X (ATK+)"
+
+[node name="BtnBack" type="Button" parent="UI/ItemMenu/ItemGrid" unique_id=558438437]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_3oc74")
+theme_override_font_sizes/font_size = 34
+text = "VOLVER"
+
+[node name="BattleMusic" type="AudioStreamPlayer2D" parent="." unique_id=338914032]
+stream = ExtResource("6_svpld")
+autoplay = true
+parameters/looping = true
+
+[node name="AttackSound" type="AudioStreamPlayer2D" parent="." unique_id=399205576]
+stream = ExtResource("7_rum4d")
+
+[node name="GameOverSound" type="AudioStreamPlayer2D" parent="." unique_id=1931372668]
+stream = ExtResource("8_rum4d")
+
+[node name="WinSound" type="AudioStreamPlayer2D" parent="." unique_id=1830594802]
+stream = ExtResource("9_3oc74")
+
+[connection signal="pressed" from="UI/ActionMenu/BtnAttack1" to="." method="_on_btn_attack_1_pressed"]
+[connection signal="pressed" from="UI/ActionMenu/BtnAttack2" to="." method="_on_btn_attack_2_pressed"]
+[connection signal="pressed" from="UI/ActionMenu/BtnItem" to="." method="_on_btn_item_pressed"]
+[connection signal="pressed" from="UI/ActionMenu/BtnRun" to="." method="_on_btn_run_pressed"]
+[connection signal="pressed" from="UI/ItemMenu/ItemGrid/BtnPosition" to="." method="_on_btn_position_pressed"]
+[connection signal="pressed" from="UI/ItemMenu/ItemGrid/BtnBoost" to="." method="_on_btn_boost_pressed"]
+[connection signal="pressed" from="UI/ItemMenu/ItemGrid/BtnBack" to="." method="_on_btn_back_pressed"]
